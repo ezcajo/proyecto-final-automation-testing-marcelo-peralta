@@ -1,0 +1,59 @@
+name: Pruebas automatizadas
+
+on:
+  push:
+    branches:
+      - main
+      - "feature/**"
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+
+    env:
+      CI: "true"
+
+    steps:
+      - name: Descargar el código del repositorio
+        uses: actions/checkout@v7
+
+      - name: Configurar Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+          cache: "pip"
+
+      - name: Instalar Google Chrome
+        uses: browser-actions/setup-chrome@v2
+        with:
+          chrome-version: stable
+
+      - name: Instalar dependencias del proyecto
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Preparar carpetas de reportes y logs
+        run: mkdir -p reports/screens logs
+
+      - name: Ejecutar suite de pruebas (UI y API)
+        run: python -m pytest
+
+      - name: Guardar reporte, capturas y logs de CI
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: evidencias-pruebas
+          path: |
+            reports/reporte.html
+            reports/screens/
+            logs/automation.log
+          if-no-files-found: ignore
+          retention-days: 7
