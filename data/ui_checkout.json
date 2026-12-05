@@ -1,0 +1,18 @@
+{
+  "product": {
+    "id": "sauce-labs-backpack",
+    "name": "Sauce Labs Backpack"
+  },
+  "valid_customer": {
+    "first_name": "Marcelo",
+    "last_name": "Peralta",
+    "postal_code": "1900"
+  },
+  "missing_first_name_customer": {
+    "first_name": "",
+    "last_name": "Peralta",
+    "postal_code": "1900",
+    "expected_error": "First Name is required"
+  },
+  "expected_confirmation_message": "Thank you for your order!"
+}

@@ -1,0 +1,5 @@
+# Versiones mínimas compatibles para garantizar Selenium Manager y API de extras de pytest-html v4+
+pytest>=8.0.0
+selenium>=4.20.0
+requests>=2.31.0
+pytest-html>=4.1.0
